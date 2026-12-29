@@ -8,11 +8,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demo non ufficiale · Merida Reacto 7000 — Cicli Ambrosini (bozza)</title>
 <meta name="description" content="Bozza concept della scheda prodotto: Merida Reacto 7000, bici da corsa aero con SRAM Rival AXS e ruote Vision SC60.">
-<script src="menu.js?v=1" defer></script>
+<script src="menu.js?v=2" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&family=Righteous&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=n16">
+<link rel="stylesheet" href="style.css?v=n17">
 <style>
   .crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);padding:22px 0 18px}
   .crumbs a:hover{color:var(--blue)}
@@ -32,6 +32,7 @@
   .stage .src{position:absolute;left:18px;bottom:16px;z-index:2;font-size:11.5px;color:var(--muted)}
   .thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
   .thumbs button{aspect-ratio:1;border-radius:14px;background:#F4F4F1;overflow:hidden;border:2px solid transparent;position:relative;transition:border-color .2s}
+  @media(max-width:700px){.thumbs button small{display:none}.thumbs button{min-width:0}.thumbs{gap:6px}.buy .field-head{flex-wrap:wrap;gap:6px}}
   .thumbs button.on{border-color:var(--blue)}
   .thumbs img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
   .thumbs .crop img{object-fit:cover;transform:scale(var(--z,2.4));transform-origin:var(--o,50% 50%)}
@@ -204,7 +205,7 @@
     <!-- GALLERIA -->
     <div class="gallery">
       <div class="stage" id="stage">
-        <div class="rib"><span>-5%</span><span class="alt">In arrivo · prenotabile</span></div>
+        <div class="rib"><span>-5%</span><span class="alt">In arrivo · da confermare</span></div>
         <img id="mainImg" alt="Merida Reacto 7000, colore Halo Green / Pearl White">
         <span class="src" id="imgSrc">Foto: Merida</span>
         <span class="hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>Clicca per ingrandire</span>
@@ -221,7 +222,7 @@
 
       <div class="pricebox">
         <div class="row1"><b>4.989 €</b><s>5.250 €</s><span class="save">Risparmi 261 €</span></div>
-        <small>IVA inclusa · Prezzo di listino consigliato 5.250 €</small>
+        <small>IVA inclusa · Prezzo di listino consigliato 5.250 € · Simulazione in 3 rate da 1.663 €</small>
       </div>
 
       <div class="field">
@@ -243,8 +244,7 @@
       </div>
 
       <div class="cta">
-        <a class="btn btn-blue" id="stripePayBtn" href="https://buy.stripe.com/test_3cI28tboy9p3gQR5iw2ZO3M" target="_blank" rel="noopener">Paga con carta o Apple Pay</a>
-        <button class="btn btn-ghost" id="buyBtn">Aggiungi al carrello</button>
+        <button class="btn btn-blue" id="buyBtn">Aggiungi al carrello</button>
       </div>
       <div class="avail-note" id="availNote">Seleziona una taglia per vedere la disponibilità</div>
 
@@ -353,14 +353,14 @@
       <div><div class="logo" role="img" aria-label="Cicli Ambrosini"><small>CICLI</small><b>AMBROSI<span class="n">U</span>I</b></div><p>Negozio di bici a Varese dal 1967. Vendita, officina e assistenza.</p></div>
       <div><h4>Bici</h4><a href="catalogo.html#/c/Strada">Bici da corsa</a><a href="catalogo.html#/c/Gravel">Gravel</a><a href="catalogo.html#/c/Mountain%20bike">Mountain bike</a><a href="catalogo.html#/g/E-bike">E-bike</a><a href="catalogo.html#/c/Citt%C3%A0%20e%20trekking">Città e trekking</a><a href="catalogo.html#/aiutami">Aiutami a scegliere</a></div>
       <div><h4>Negozio</h4><a href="catalogo.html#/g/Abbigliamento">Abbigliamento</a><a href="catalogo.html#/c/Caschi%20e%20protezioni">Caschi e protezioni</a><a href="catalogo.html#/g/Accessori">Accessori e componenti</a><a href="catalogo.html#/offerte">Offerte</a><a href="catalogo.html">Catalogo completo</a></div>
-      <div><h4>Aiuto</h4><a href="catalogo.html#/info/spedizioni">Spedizioni e resi</a><a href="catalogo.html#/info/pagamenti">Pagamento a rate</a><a href="catalogo.html#/officina">Prenota l'officina</a><a href="catalogo.html#/info/contatti">Contatti e orari</a></div>
+      <div><h4>Aiuto</h4><a href="catalogo.html#/info/spedizioni">Spedizioni e resi</a><a href="catalogo.html#/info/pagamenti">Pagamento a rate</a><a href="catalogo.html#/officina">Servizi officina</a><a href="catalogo.html#/recesso">Recedi dal contratto</a><a href="catalogo.html#/info/contatti">Contatti e orari</a></div>
     </div>
     <div class="legal"><span>© Cicli Ambrosini Pier Luigi S.n.c. di Ambrosini Massimiliano e C. · P. IVA 03897160127 · Dati tecnici e foto prodotto: Merida</span><span><a href="catalogo.html#/info/privacy">Privacy</a> · <a href="catalogo.html#/info/cookie">Cookie</a> · <a href="catalogo.html#/info/termini">Termini di vendita</a></span></div>
   </div>
 </footer>
 
-<div class="mbar" id="mbar"><p><b>4.989 €</b><span>IVA inclusa</span></p><button class="btn btn-blue" onclick="document.getElementById('stripePayBtn').click()">Acquista</button></div>
-<div class="toast" id="toast"><i>✓</i><span></span></div>
+<div class="mbar" id="mbar"><p><b>4.989 €</b><span>IVA inclusa</span></p><button class="btn btn-blue" onclick="document.getElementById('buyBtn').click()">Aggiungi</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><i>✓</i><span></span></div>
 
 <script>
 const MER='https://merida-cdn.m-c-g.net/merida-v2/';
@@ -386,12 +386,12 @@ stage.onclick=e=>{if(stage.classList.contains('zoom')){stage.classList.remove('z
 const SIZES=[['3XS',150,157],['XXS',156,163],['XS',162,169],['S',168,175],['M',174,181],['L',180,187],['XL',186,196]];
 const AVAIL={S:'In arrivo'};
 const sizesEl=document.getElementById('sizes');let sel=null;
-sizesEl.innerHTML=SIZES.map(([s])=>`<button data-s="${s}" class="${AVAIL[s]?'avail':''}">${s}<small>${AVAIL[s]||'Su ordine'}</small></button>`).join('');
+sizesEl.innerHTML=SIZES.map(([s])=>`<button data-s="${s}" class="${AVAIL[s]?'avail':''}">${s}<small>${AVAIL[s]||'Da verificare'}</small></button>`).join('');
 const note=document.getElementById('availNote');
 sizesEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.s)};
 function pick(s){sel=s;[...sizesEl.children].forEach(b=>b.classList.toggle('on',b.dataset.s===s));document.getElementById('sizeLabel').textContent='· '+s;
-  if(AVAIL[s]){note.textContent=`Taglia ${s} in arrivo in negozio: acquistabile ora con ritiro o spedizione.`;note.classList.add('ok')}
-  else{note.textContent=`Taglia ${s} su ordinazione dal distributore Merida: tempi confermati entro 24 ore.`;note.classList.remove('ok')}
+  if(AVAIL[s]){note.textContent=`Taglia ${s} in arrivo. Chiamaci per conferma.`;note.classList.add('ok')}
+  else{note.textContent=`Taglia ${s} da verificare in negozio. Chiamaci per disponibilità e tempi.`;note.classList.remove('ok')}
   highlightGeo(s)}
 document.getElementById('finderBtn').onclick=()=>document.getElementById('finder').classList.toggle('open');
 document.getElementById('height').oninput=e=>{const h=+e.target.value,out=document.getElementById('finderOut');[...sizesEl.children].forEach(b=>b.classList.remove('rec'));
@@ -424,22 +424,21 @@ const REL=[
   ['merida-reacto-6000','Merida','Reacto 6000',4319,4540,'6e1751072faa4ae18d6c97d01b167994~mv2.jpg','In arrivo'],
   ['merida-scultura-endurance-6000','Merida','Scultura Endurance 6000',3859,4060,'0146654d5f02489ca619519e6b5869e5~mv2.jpg','In arrivo'],
   ['colnago-v5rs-nuovo','Colnago','V5Rs',8599,10800,'050152e27bcf435db68e12f8c84ff0bd~mv2.jpg','Disponibile'],
-  ['colnago-c68','Colnago','C68',9019,9800,'d77ba9c2b80f47dcacc16e7a50b821bb~mv2.webp','Chiedi disponibilità'],
+  ['colnago-c68','Colnago','C68',9019,9800,'d77ba9c2b80f47dcacc16e7a50b821bb~mv2.webp','In arrivo'],
   ['giant-tcr-advanced-pro-1-di2-2026','Giant','TCR Advanced Pro 1 Di2 2026',4529,4799,'12c6f9bddd9641c9a05ab4867b1849b3~mv2.jpg',''],
-  ['giant-tcr-advanced-sl-1-axs-2026','Giant','TCR Advanced SL 1 AXS 2026',7899,8399,'a60c8bdb6d4d4610b8a453dafe60621d~mv2.jpg',''],
+  ['giant-tcr-advanced-sl-1-axs-2026','Giant','TCR Advanced SL 1 AXS 2026',7899,8399,'a60c8bdb6d4d4610b8a453dafe60621d~mv2.jpg','In arrivo'],
 ];
 const eur=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €';
-function renderRel(){document.getElementById('rel').innerHTML=REL.map(([sl,b,n,p,o,img,st])=>{const off=Math.round((1-p/o)*100),h='catalogo.html#/p/'+sl;return `<article class="card"><a href="${h}" class="ph"><img src="${wix(img,600,600,'fit')}" alt="${b} ${n}" loading="lazy"><div class="rib"><span>-${off}%</span>${st?`<span class="alt">${st}</span>`:''}</div></a><div class="body"><div class="brand">${b}</div><h3><a href="${h}">${n}</a></h3><div class="price"><b>${eur(p)}</b><s>${eur(o)}</s></div><div class="rate">oppure 3 rate da ${eur(Math.ceil(p/3))}</div><div class="row"><span>Ritiro in negozio</span><a class="add" href="${h}">Scegli</a></div></div></article>`}).join('')}
+function renderRel(){document.getElementById('rel').innerHTML=REL.map(([sl,b,n,p,o,img,st])=>{const off=Math.round((1-p/o)*100),h='catalogo.html#/p/'+sl;return `<article class="card"><a href="${h}" class="ph"><img src="${wix(img,600,600,'fit')}" alt="${b} ${n}" loading="lazy"><div class="rib"><span>-${off}%</span>${st?`<span class="alt">${st}</span>`:''}</div></a><div class="body"><div class="brand">${b}</div><h3><a href="${h}">${n}</a></h3><div class="price"><b>${eur(p)}</b><s>${eur(o)}</s></div><div class="rate">oppure in 3 rate</div><div class="row"><span>Ritiro in negozio</span><a class="add" href="${h}">Scegli</a></div></div></article>`}).join('')}
 
 /* Interazioni: carrello condiviso con home e catalogo (salvato nel browser) */
 const MEM={};const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):(MEM[k]??d)}catch(e){return MEM[k]??d}},set(k,v){MEM[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const cc=document.getElementById('cartCount');
 function badges(){const c=LS.get('ca_cart',[]);const n=c.reduce((a,l)=>a+l.qty,0);cc.textContent=n;cc.classList.toggle('on',n>0)}
 let tt;function toast(m,link,label){const t=document.getElementById('toast');t.querySelector('span').innerHTML=m+(link?` <a href="${link}" style="color:var(--stone);font-weight:700;text-decoration:underline;margin-left:6px">${label}</a>`:'');t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
-document.getElementById('stripePayBtn').onclick=e=>{if(!sel){e.preventDefault();document.getElementById('sizes').scrollIntoView({behavior:'smooth',block:'center'});toast('Scegli prima la taglia');return}};
 document.getElementById('buyBtn').onclick=()=>{if(!sel){document.getElementById('sizes').scrollIntoView({behavior:'smooth',block:'center'});toast('Scegli prima la taglia');return}
   const d=document.querySelector('input[name=del]:checked');LS.set('ca_del',d?d.value:'ritiro');
-  const opts={Taglia:AVAIL[sel]?sel:sel+' (su ordinazione)'};const key='merida-reacto-7000|'+JSON.stringify(opts);const cart=LS.get('ca_cart',[]);const l=cart.find(x=>x.key===key);
+  const opts={Taglia:AVAIL[sel]?sel:sel+' (da verificare)'};const key='merida-reacto-7000|'+JSON.stringify(opts);const cart=LS.get('ca_cart',[]);const l=cart.find(x=>x.key===key);
   if(l)l.qty++;else cart.push({key,slug:'merida-reacto-7000',name:'Reacto 7000',brand:'Merida',img:'6420e3_f93f7c42b1374fb2a1f4783e46da796c~mv2.jpg',price:4989,opts,qty:1,bike:true,pre:true});
   LS.set('ca_cart',cart);badges();toast(`Reacto 7000 taglia ${sel} aggiunta al carrello`,'catalogo.html#/carrello','Vai al carrello')};
 document.addEventListener('click',e=>{

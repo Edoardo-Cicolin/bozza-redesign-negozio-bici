@@ -7,454 +7,286 @@
 <meta name="googlebot" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demo non ufficiale · Proposta redesign cicliambrosini.it</title>
-<meta name="description" content="Analisi del sito attuale e proposta per il nuovo sito e-commerce di Cicli Ambrosini.">
+<meta name="description" content="Analisi del sito attuale e proposta per il nuovo sito di Cicli Ambrosini.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&family=Righteous&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=n12">
+<link rel="stylesheet" href="style.css?v=n17">
 <style>
-  body{background:var(--stone-light)}
-  .doc{max-width:980px;margin:0 auto;padding:0 var(--gutter)}
-  .fill{background:#FFF1A8;border-radius:4px;padding:0 5px;font-weight:600;color:var(--ink)}
-
-  /* Copertina */
-  .cover{background:var(--blue);color:#fff;border-radius:0 0 var(--radius-lg) var(--radius-lg);overflow:hidden;position:relative}
-  .cover::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:70px solid rgba(216,204,178,.18)}
-  .cover .doc{position:relative;z-index:1;padding-top:40px;padding-bottom:64px}
-  .cover .logo{color:#fff}
-  .cover .eyebrow{color:var(--stone);margin-top:72px}
-  .cover h1{font-size:clamp(40px,6.4vw,78px);margin:14px 0 20px}
-  .cover p.lead{font-size:clamp(17px,1.6vw,20px);max-width:620px;opacity:.9}
-  .meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;font-size:14px}
-  .meta div > span:first-child{display:block;opacity:.65;font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px}
-  .cover .fill{color:var(--ink)}
-  .cover-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
-
-  /* Indice */
-  .toc{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 0}
-  .toc a{font-size:13.5px;font-weight:500;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line)}
-  .toc a:hover{border-color:var(--blue);color:var(--blue)}
-
-  .sec{padding:clamp(48px,6vw,80px) 0 0}
-  .num{font-family:Archivo;font-stretch:112%;font-weight:800;color:var(--blue);font-size:15px;letter-spacing:.06em}
-  .sec h2{font-size:clamp(30px,3.8vw,46px);margin:8px 0 14px}
-  .sec > p,.intro{color:var(--muted);font-size:16.5px;max-width:720px;margin-bottom:26px}
-  .panel{background:#fff;border-radius:var(--radius);padding:clamp(20px,3vw,32px)}
-
-  /* Sintesi */
-  .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .summary div{background:#fff;border-radius:var(--radius);padding:24px;border-top:4px solid var(--blue)}
-  .summary b{display:block;font-size:17px;margin-bottom:6px}
-  .summary p{font-size:14.5px;color:var(--muted)}
-  @media(max-width:760px){.summary{grid-template-columns:1fr}}
-
-  /* Dati */
-  .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-  .fact{background:#fff;border-radius:var(--radius);padding:22px 24px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start}
-  .fact .big{grid-row:span 3;font-family:Archivo;font-stretch:112%;font-weight:800;font-size:40px;line-height:1;color:var(--blue);min-width:92px}
-  .fact .big small{display:block;font-family:Inter;font-size:12px;font-weight:600;color:var(--muted);margin-top:6px;letter-spacing:0}
-  .fact h3{font-size:16px}
-  .fact p{font-size:14px;color:var(--muted)}
-  .fact .why{font-size:13.5px;color:var(--ink);background:var(--stone-light);border-radius:10px;padding:8px 12px;margin-top:6px}
-  .fact .why b{color:var(--blue-deep)}
-  @media(max-width:760px){.facts{grid-template-columns:1fr}}
-  .strengths{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-  .strengths span{background:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500;border:1px solid var(--line)}
-  .strengths span::before{content:"✓";color:#1E7B4A;font-weight:700;margin-right:8px}
-  .src{font-size:12.5px;color:var(--muted);margin-top:14px}
-
-  /* Obiettivi */
-  .goals{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .goal{background:var(--ink);color:#fff;border-radius:var(--radius);padding:24px;min-height:180px;display:flex;flex-direction:column}
-  .goal:nth-child(2){background:var(--blue)}
-  .goal b{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:30px;color:var(--stone);line-height:1}
-  .goal:nth-child(2) b{color:#fff}
-  .goal h3{font-size:16px;margin-top:auto;padding-top:18px}
-  .goal p{font-size:13.5px;opacity:.75;margin-top:4px}
-  @media(max-width:860px){.goals{grid-template-columns:1fr 1fr}}
-  @media(max-width:480px){.goals{grid-template-columns:1fr}}
-
-  /* Prima / dopo */
-  .compare{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:var(--radius);overflow:hidden;font-size:14.5px}
-  .compare th{text-align:left;padding:14px 18px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:#fff}
-  .compare th:last-child{background:var(--blue)}
-  .compare td{padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
-  .compare td:first-child{font-weight:600;width:22%}
-  .compare td:nth-child(2){color:var(--muted);width:34%}
-  .compare tr:last-child td{border:0}
-  @media(max-width:700px){.compare,.compare tbody,.compare tr,.compare td{display:block;width:100%!important}.compare thead{display:none}.compare tr{border-bottom:1px solid var(--line);padding:10px 0}.compare td{border:0;padding:4px 18px}.compare td:nth-child(2)::before{content:"Oggi: ";font-weight:600}.compare td:nth-child(3)::before{content:"Nuovo: ";font-weight:600;color:var(--blue)}}
-
-  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
-  .shot{background:#fff;border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px}
-  .shot b{font-size:17px}
-  .shot p{font-size:14px;color:var(--muted);flex:1}
-  .shot .btn{align-self:flex-start}
-  @media(max-width:700px){.shots{grid-template-columns:1fr}}
-
-  /* Piattaforme */
-  .platforms{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .plat{background:#fff;border-radius:var(--radius);padding:26px;position:relative;border:2px solid transparent}
-  .plat.rec{border-color:var(--blue)}
-  .plat .flag{position:absolute;top:-12px;left:22px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
-  .plat h3{font-size:22px;margin-bottom:4px}
-  .plat .for{font-size:14px;color:var(--muted);margin-bottom:16px}
-  .plat ul{list-style:none;display:grid;gap:8px;font-size:14px}
-  .plat li{display:flex;gap:10px}
-  .plat li.p::before{content:"+";color:#1E7B4A;font-weight:800}
-  .plat li.m::before{content:"–";color:#A23B1F;font-weight:800}
-  @media(max-width:760px){.platforms{grid-template-columns:1fr}}
-  .note{margin-top:14px;padding:16px 20px;border-radius:14px;background:var(--blue-soft);font-size:14.5px;color:var(--blue-deep)}
-
-  /* Pagine di riferimento: pacchetti (non più usati) */
-  .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
-  .pack{background:#fff;border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;position:relative;border:2px solid transparent}
-  .pack.rec{border-color:var(--blue);box-shadow:0 20px 40px -24px rgba(14,34,117,.45)}
-  .pack .flag{position:absolute;top:-12px;left:22px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
-  .pack h3{font-family:Archivo;font-stretch:108%;font-weight:800;font-size:22px;white-space:nowrap}
-  .pack .for{font-size:13.5px;color:var(--muted);margin:4px 0 18px;min-height:3em}
-  .pack .price{display:block;margin-top:0;font-size:28px;font-weight:700;margin-bottom:4px}
-  .pack .price small{font-size:13px;font-weight:500;color:var(--muted)}
-  .pack .time{font-size:13px;color:var(--muted);margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-  .pack ul{list-style:none;display:grid;gap:9px;font-size:14px}
-  .pack li{display:flex;gap:10px}
-  .pack li::before{content:"✓";color:var(--blue);font-weight:800}
-  .pack li.plus{font-weight:600}
-  @media(max-width:860px){.packs{grid-template-columns:1fr}}
-  .extras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-  .extras div{background:#fff;border-radius:14px;padding:16px 18px;font-size:14px}
-  .extras b{display:block;margin-bottom:2px}
-  .extras span{color:var(--muted)}
-  @media(max-width:760px){.extras{grid-template-columns:1fr}}
-
-  /* Tempi */
-  .timeline{display:grid;gap:10px}
-  .ph{display:grid;grid-template-columns:130px 1fr;gap:18px;align-items:center;background:#fff;border-radius:14px;padding:16px 20px}
-  .ph .wk{font-size:13px;font-weight:700;color:var(--blue)}
-  .ph .bar{height:8px;border-radius:999px;background:var(--stone-light);position:relative;margin-top:10px}
-  .ph .bar i{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--blue)}
-  .ph b{font-size:15px}
-  .ph p{font-size:13.5px;color:var(--muted)}
-  @media(max-width:600px){.ph{grid-template-columns:1fr;gap:4px}}
-
-  /* Liste */
-  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .list{background:#fff;border-radius:var(--radius);padding:24px 26px}
-  .list h3{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
-  .list ol,.list ul{padding-left:20px;display:grid;gap:9px;font-size:14.5px}
-  .list li::marker{color:var(--blue);font-weight:700}
-  @media(max-width:760px){.twocol{grid-template-columns:1fr}}
-
-  .next{margin:clamp(48px,6vw,80px) 0 56px;background:var(--ink);color:#fff;border-radius:var(--radius-lg);padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
-  .next h2{font-size:clamp(30px,3.6vw,44px);margin:8px 0 12px}
-  .next p{opacity:.8}
-  .next .eyebrow{color:var(--stone)}
-  .card-contact{background:rgba(255,255,255,.08);border-radius:var(--radius);padding:22px;font-size:14.5px;display:grid;gap:8px}
-  .card-contact span{opacity:.6;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
-  @media(max-width:760px){.next{grid-template-columns:1fr}}
-
-  .printbar{position:sticky;top:0;z-index:40;background:rgba(244,239,229,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .printbar .doc{display:flex;justify-content:space-between;align-items:center;height:60px;gap:12px}
-  .printbar .logo b{font-size:20px}
-  .printbar .logo small{font-size:11px}
-  .printbar .btn{padding:10px 18px;font-size:14px}
-  @media(max-width:560px){.printbar .hide-s{display:none}}
-
-  @media print{
-    @page{margin:14mm}
-    body{background:#fff;font-size:12px}
-    .printbar,.concept,.cover-ctas,.toc,.shot .btn{display:none!important}
-    .cover{border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .sec{break-inside:avoid-page;padding-top:28px}
-    .fact,.pack,.plat,.goal,.ph,.list{break-inside:avoid}
-    .goal,.next,.compare th,.pack .flag,.plat .flag,.fill,.ph .bar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .panel,.fact,.pack,.plat,.list,.ph,.summary div,.shot,.extras div,.mod{border:1px solid var(--line)}
-    .mod:not(.on){display:none}.mod input{display:none}.mod,.sumbox{break-inside:avoid}.sumbox{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  :root{--paper:#fbfaf7;--fog:#e5e3dd}
+  body{background:var(--paper);font-size:16px;line-height:1.55}
+  [hidden],.paper{display:none!important}
+  h1,h2,h3{font-family:Archivo,Inter,Arial,sans-serif;line-height:1.08;letter-spacing:-.03em}
+  h1{font-size:clamp(38px,5.1vw,65px);font-weight:850;margin:22px 0}
+  h2{font-size:clamp(32px,4vw,47px);max-width:22em;margin:12px 0 18px;font-weight:800}
+  h3{font-size:22px}
+  a:focus-visible,button:focus-visible,label:focus-within{outline:3px solid #b27b05;outline-offset:3px}
+  .label{display:block;color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+  .shell{width:min(1120px,93%);margin:auto}
+  .notice{background:var(--ink);color:white;text-align:center;padding:8px;font-size:12px}
+  .notice a,.actions a:not(.btn),footer a,.source a{ text-decoration:underline;text-underline-offset:3px}
+  .tools{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--fog);z-index:10}
+  .tools .shell,.actions,.signature,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .tools .shell{justify-content:space-between;min-height:70px}
+  .tools a{font-size:14px;font-weight:600}
+  .tools .logo b{font-size:21px}
+  .tools .logo small{font-size:12px}
+  .btn{font-size:14px;padding:12px 20px;justify-content:center;white-space:normal;text-align:center}
+  .leaf{padding:60px 0;scroll-margin-top:68px}
+  .leaf+.leaf{border-top:1px solid #ccc9c1}
+  .hero-doc{background:var(--blue-deep);display:grid;grid-template-columns:58% 42%;border-radius:24px;overflow:hidden;color:white}
+  .intro{padding:clamp(24px,4vw,56px);align-self:center}
+  .hero-doc .label,.end .label{color:#dfd3b9}
+  .hero-doc img{height:100%;width:100%;min-height:0;object-fit:cover}
+  .hero-doc p{max-width:36em;font-size:clamp(16px,1.36vw,19px);color:#e1e9ff}
+  .hero-doc .actions{margin-top:30px}
+  .signature{margin-top:36px;font-size:13px;border-top:1px solid #ffffff50;padding-top:16px;justify-content:space-between}
+  .lead{max-width:46em;font-size:18px;color:var(--muted)}
+  .outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:42px 0}
+  .outcomes article{padding-top:14px;border-top:3px solid var(--blue)}
+  .outcomes h3,.area h3{margin:8px 0 12px}
+  .outcomes p,.case p,.area p,.road p,.options small{color:var(--muted);font-size:15px}
+  .callout{background:var(--blue-soft);color:var(--blue-deep);padding:24px 28px;border-radius:14px;margin-top:24px}
+  .tour{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:18px}
+  .tour a{font-size:14px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+  .source{color:var(--muted);font-size:13px;margin-top:16px}
+  .mobile-views{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px}
+  .mobile-views button{cursor:zoom-in;text-align:left}
+  .mobile-views img{width:100%;border:1px solid var(--line);border-radius:16px;margin-top:8px}
+  @media(max-width:660px){.mobile-views{grid-template-columns:repeat(2,1fr)}}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-top:34px}
+  .pair h3{grid-column:1/-1}
+  .pair .zoom{display:block;width:100%;cursor:zoom-in}
+  .btn:disabled{opacity:.5;cursor:default;transform:none}
+  .zoom:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .option:has(:checked){outline-offset:-1px}
+  .pair img{width:100%;border:1px solid #d5d4ce;border-radius:10px;aspect-ratio:1920/1160;object-fit:contain;background:white}
+  figcaption{font-size:14px;margin-bottom:8px;font-weight:600}
+  figure+figure figcaption{color:var(--blue)}
+  .pair h3 span{color:var(--muted);font:400 15px Inter,Arial,sans-serif;margin-left:12px;letter-spacing:0}
+  .numbers{display:grid;grid-template-columns:repeat(4,1fr);margin:26px 0;background:var(--blue-deep);color:white;border-radius:16px;padding:30px 0}
+  .numbers div{padding:0 24px;font-size:14px}
+  .numbers div+div{border-left:1px solid #ffffff40}
+  .numbers strong{display:block;color:#fff;font:800 clamp(38px,4vw,54px)/1 Archivo,Arial,sans-serif;letter-spacing:-.035em;margin-bottom:8px}
+  .case,.road{display:grid;grid-template-columns:1fr 2fr;gap:24px;border-top:1px solid var(--fog);padding:16px 0}
+  .sectiontitle{margin:34px 0 18px;font-size:25px}
+  .case b,.road b{color:var(--blue-deep)}
+  .road{grid-template-columns:130px 1fr}
+  .road b{font-size:14px}
+  details{margin-top:20px;border:1px solid #cac8c0;padding:16px 20px;border-radius:14px}
+  summary{cursor:pointer;font-weight:600;color:var(--blue-deep)}
+  details p{margin:12px 0;font-size:15px}
+  .options{margin:26px 0}
+  .area{display:grid;grid-template-columns:28% 1fr;gap:24px;padding:20px 0;border-top:2px solid var(--ink)}
+  .area h3{color:var(--blue-deep)}
+  .core{padding:18px 22px;background:var(--blue-soft);border-radius:12px;margin:0 0 10px}
+  .core p{margin-top:6px;color:var(--blue-deep)}
+  .option{display:flex;align-items:flex-start;gap:12px;padding:14px 12px;cursor:pointer;border-radius:10px}
+  .option+.option{border-top:1px solid var(--fog)}
+  .option:has(:checked){background:#e5edfc}
+  .option:has(:disabled){background:#efeeea;cursor:default}
+  .option input{width:21px;height:21px;flex:none;margin-top:2px;accent-color:var(--blue)}
+  .option small{display:block}
+  #selection{padding:23px;background:#fff;border:1px solid var(--fog);border-radius:16px}
+  #selection p{margin:8px 0 16px}
+  .end{background:var(--ink);color:white;padding:32px;border-radius:16px;margin-top:26px;display:grid;grid-template-columns:1.65fr 1fr;gap:24px;align-items:center}
+  .end h3{margin:10px 0}
+  .end p,.end a{font-size:15px;overflow-wrap:anywhere}
+  .end .author{display:grid;gap:5px}
+  .screen-note{font-size:13px;color:var(--muted)}
+  @media screen and (max-width:800px){
+    .tools .jump{display:none}
+    .tools .shell{min-height:58px}.leaf{padding:32px 0}
+    .hero-doc{grid-template-columns:1fr}.hero-doc img{grid-row:1;height:clamp(175px,47vw,310px);object-position:50% 28%}
+    .outcomes,.area,.end{grid-template-columns:1fr;gap:18px}
+    .numbers{grid-template-columns:1fr 1fr;gap:22px 0}.numbers div:nth-child(3){border:0}
+    .case,.road{grid-template-columns:1fr;gap:6px}
+    .pair h3 span{display:block;margin:8px 0 0;line-height:1.4}
+    .end,.callout{padding:22px}.option{padding-inline:6px}.signature{gap:4px}
+    .pair{gap:10px}
   }
-
-  /* Moduli selezionabili */
-  .mods{display:grid;gap:12px}
-  .mod{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;background:#fff;border:2px solid transparent;border-radius:var(--radius);padding:20px 24px;cursor:pointer;transition:border-color .2s,opacity .2s}
-  .mod:not(.on){opacity:.62}
-  .mod.on{border-color:var(--blue)}
-  .mod.core{cursor:default}
-  .mod input{width:22px;height:22px;accent-color:var(--blue);margin-top:2px}
-  .mod h3{font-size:18px}
-  .mod h3 small{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:.08em;text-transform:uppercase;margin-left:8px}
-  .mod p{font-size:14px;color:var(--muted);grid-column:2}
-  .mod .gain{grid-column:2;font-size:14px;background:var(--stone-light);border-radius:10px;padding:8px 12px;color:var(--ink)}
-  .mod .gain b{color:var(--blue-deep)}
-  .mod .need{grid-column:2;font-size:13px;color:var(--muted)}
-  .mod .need b{color:var(--ink)}
-  .sumbox{margin-top:18px;background:var(--ink);color:#fff;border-radius:var(--radius-lg);padding:26px 28px}
-  .sumbox h3{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);margin-bottom:12px}
-  .sumbox ul{list-style:none;display:grid;gap:8px;font-size:14.5px}
-  .sumbox li::before{content:"✓";color:var(--stone);font-weight:800;margin-right:10px}
-  .sumbox .cnt{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:34px;line-height:1;margin-bottom:14px}
-  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  @media(max-width:900px){.opts{grid-template-columns:1fr}}
+  @media screen and (max-width:560px){
+    .shell{width:90%}.pair{grid-template-columns:1fr}.btn{font-size:13px;padding:11px 15px}
+    .tools .logo b{font-size:18px}.tools .logo small{font-size:10px}.tools .actions{gap:6px}
+    .numbers div{padding-inline:14px}.lead{font-size:16px}.actions{gap:10px}
+  }
+  @page{size:A4;margin:15mm 15mm 17mm;
+    @bottom-left{content:"CICLI AMBROSINI     /     PROPOSTA     •     DICEMBRE 2026";font:600 8pt Arial;color:#5B6072}
+    @bottom-right{content:counter(page) "    /    " counter(pages);font:600 9pt Arial;color:#1C3FBF}
+  }
+  @media print{
+    *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    body{background:white;overflow:visible;font-size:11pt;line-height:1.4}
+    .screen,.actions,.notice,.tools,details,.option input{display:none!important}
+    .paper{display:block!important}
+    .shell{width:100%}.leaf{padding:0}.leaf+.leaf{break-before:page;border:0}
+    h1{font-size:32pt;margin:6mm 0}h2{font-size:26pt;margin:3mm 0 4mm}h3{font-size:14pt}
+    .hero-doc{border-radius:4mm}.hero-doc img{min-height:118mm;height:100%}
+    .intro{padding:8mm}.hero-doc p,.lead{font-size:11pt}.label,.signature{font-size:8pt}
+    .signature{margin-top:8mm;gap:1mm}.outcomes{margin:10mm 0;gap:5mm}
+    .outcomes p,.case p,.area p,.road p,.options small,.end p,.end a{font-size:10.5pt}
+    .callout{padding:5mm;margin-top:5mm}.source{font-size:9pt;margin-top:4mm}
+    .numbers{padding:6mm 0;margin:6mm 0}.numbers div{font-size:9.5pt;padding:0 4mm}
+    .numbers strong{font-size:29pt}.case,.road{padding:3mm 0;gap:4mm}.road{grid-template-columns:32mm 1fr}
+    .sectiontitle{margin:7mm 0 3mm;font-size:16pt}.road b{font-size:10pt}
+    .pair{margin-top:3mm;gap:1mm 5mm;break-inside:avoid}
+    .pair img{height:43mm;object-fit:contain;width:auto;margin:auto;border-radius:1mm;border:1px solid var(--fog);background:white}
+    .pair h3{font-size:11pt}.pair h3 span{font-size:9pt}
+    figcaption{margin-bottom:1mm;font-size:8.5pt}
+    #confronto h2{margin-bottom:1mm}#confronto .lead{font-size:10pt}
+    .options{margin:5mm 0}.area{padding:3mm 0;gap:3mm;grid-template-columns:25% 1fr}
+    .area h3{font-size:13pt}.core{padding:3mm;margin:0 0 2mm}.core p{margin-top:1mm}
+    .option{padding:1.9mm 0;line-height:1.28;break-inside:avoid;gap:2mm}
+    .option::before{content:"";display:block;width:3.6mm;height:3.6mm;flex:none;border:1px solid var(--blue);border-radius:.7mm;margin-top:.3mm}
+    .filtered .option::before{background:var(--blue);box-shadow:inset 0 0 0 2px white}
+    .platform-print{font-size:9.5pt;margin:3mm 0}
+    .options{margin-bottom:2mm}
+    .option:has(:checked),.option:has(:disabled){background:none}.option small{font-size:10pt}
+    .end{margin-top:5mm;padding:5mm;gap:4mm}.end p,.end a{font-size:10pt}
+    .end h3{margin:2mm 0}.end .author{gap:1mm}
+    body.filtered .option:not(:has(:checked)),body.filtered .area:not(:has(.core,:checked)){display:none}
+    body.filtered.few .notes{margin-top:6mm;display:block!important}
+    .notes div{height:10mm;border-bottom:1px solid var(--fog)}
+  }
 </style>
-<style>.demo-banner{position:relative;z-index:1;background:#0E1320;color:#fff;font:600 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:9px 16px}.demo-banner a{color:#D8CCB2;text-decoration:underline;margin-left:6px}@media print{.demo-banner{display:none}}</style>
 </head>
 <body>
-<div class="demo-banner" role="note">Demo non ufficiale, preparata come proposta di redesign: non è il sito di Cicli Ambrosini e nessun ordine, prenotazione o richiesta viene inviato.<a href="https://www.cicliambrosini.it" rel="nofollow">Vai al sito ufficiale</a></div>
-
-<div class="printbar"><div class="doc">
-  <span class="logo" role="img" aria-label="Cicli Ambrosini"><small>CICLI</small><b>AMBROSI<span class="n">U</span>I</b></span>
-  <div style="display:flex;gap:8px">
-    <a href="index.html" class="btn btn-ghost hide-s">Bozza home</a>
-    <button class="btn btn-blue" onclick="print()">Salva in PDF</button>
+<div class="notice">Demo non ufficiale · <a href="https://www.cicliambrosini.it" rel="nofollow">Sito di Cicli Ambrosini</a></div>
+<div class="tools"><div class="shell">
+  <a class="logo" href="#inizio" aria-label="Cicli Ambrosini, inizio"><small>CICLI</small><b>AMBROSI<span class="n">U</span>I</b></a>
+  <div class="actions">
+    <a class="jump" href="#catalogo">Il lavoro fatto</a><a class="jump" href="#moduli">Scegli i moduli</a>
+    <button class="btn btn-blue" id="printAll">PDF completo</button>
   </div>
 </div></div>
-
-<header class="cover" style="position:relative;top:auto;background:var(--blue);backdrop-filter:none">
-  <div class="doc">
-    <div class="logo" role="img" aria-label="Cicli Ambrosini"><small>CICLI</small><b>AMBROSI<span class="n">U</span>I</b></div>
-    <div class="eyebrow">Proposta di redesign · cicliambrosini.it</div>
-    <h1 class="display">Un sito all'altezza della bottega.</h1>
-    <p class="lead">Analisi del sito attuale e proposta per un nuovo negozio online: più facile da usare da telefono, più visibile su Google e più semplice da gestire per voi. Il progetto è a moduli: si parte da un nucleo e si aggiunge solo ciò che serve al negozio.</p>
-    <div class="meta">
-      <div><span>Preparata per</span>Cicli Ambrosini, Varese</div>
-      <div><span>Preparata da</span><span class="fill">[Nome Cognome]</span></div>
-      <div><span>Data</span>Settembre 2026</div>
-    </div>
-    <div class="cover-ctas">
-      <a href="index.html" class="btn btn-white">Guarda la bozza della home</a>
-      <a href="prodotto.html" class="btn btn-ghost">Guarda la scheda prodotto</a>
-      <a href="catalogo.html" class="btn btn-ghost">Sfoglia il catalogo completo</a>
-    </div>
-  </div>
-</header>
-
-<main class="doc">
-  <nav class="toc" aria-label="Indice">
-    <a href="#oggi">1 · Il sito oggi</a><a href="#obiettivi">2 · Obiettivi</a><a href="#proposta">3 · La proposta</a><a href="#piattaforma">4 · Come costruirlo</a><a href="#moduli">5 · Moduli</a><a href="#tempi">6 · Tempi</a><a href="#servono">7 · Cosa serve</a>
-  </nav>
-
-  <section class="sec">
-    <div class="num">IN SINTESI</div>
-    <h2 class="display">Tre cose da sapere</h2>
-    <div class="summary">
-      <div><b>Il negozio c'è, il sito non lo racconta</b><p>Storia dal 1967, officina e marchi come Colnago, Giant, Bianchi e Merida: online quasi non si vedono.</p></div>
-      <div><b>Google e telefono vi penalizzano</b><p>Indirizzi di pagina confusi, parole chiave ripetute e immagini senza descrizione riducono la visibilità.</p></div>
-      <div><b>Si parte dal nucleo, il resto è a moduli</b><p>Portiamo online i vostri 363 prodotti, già ripuliti da doppioni, e reindirizziamo i vecchi indirizzi per mantenere le posizioni su Google. Vendita online, rate, prenotazione officina e il resto si aggiungono se e quando servono.</p></div>
-    </div>
-  </section>
-
-  <!-- 1 -->
-  <section class="sec" id="oggi">
-    <div class="num">01</div>
-    <h2 class="display">Il sito oggi</h2>
-    <p>Ho analizzato cicliambrosini.it dall'esterno, come lo vede un cliente e come lo vede Google. Ecco cosa emerge.</p>
-    <div class="facts">
-      <div class="fact"><div class="big">329<small>su 335 immagini</small></div><h3>Immagini senza descrizione</h3><p>Google non sa cosa mostrano le foto delle bici.</p><div class="why"><b>Effetto:</b> i prodotti non compaiono in Google Immagini.</div></div>
-      <div class="fact"><div class="big">26<small>voci di menu</small></div><h3>Menu tutto allo stesso livello</h3><p>Bici, abbigliamento e ricambi sono mescolati in un unico elenco.</p><div class="why"><b>Effetto:</b> da telefono è difficile trovare le cose.</div></div>
-      <div class="fact"><div class="big">~150<small>parole chiave</small></div><h3>Elenco di parole chiave in fondo alla home</h3><p>Un lungo blocco di nomi di modelli e marchi ripetuti.</p><div class="why"><b>Effetto:</b> è una tecnica che Google oggi penalizza.</div></div>
-      <div class="fact"><div class="big">7<small>voci di menu</small></div><h3>Voci di menu che portano a una pagina sbagliata o vuota</h3><p>"Occhiali" mostra le bici da strada, "Rulli" le gravel, "Pedali" le scarpe, "Selle" tutto il catalogo. "E-Road", "Batterie" e "Nutrimento" sono vuote.</p><div class="why"><b>Effetto:</b> il cliente non trova il prodotto e se ne va.</div></div>
-      <div class="fact"><div class="big">0<small>codici EAN</small></div><h3>Prodotti senza codici</h3><p>Nessuna delle 369 schede prodotto ha EAN o codice articolo.</p><div class="why"><b>Effetto:</b> niente Google Shopping, confronto prezzi e collegamento al magazzino.</div></div>
-      <div class="fact"><div class="big">3,2<small>MB · 205 file</small></div><h3>Home pesante</h3><p>Da telefono, sotto la prima foto c'è un grande spazio nero vuoto.</p><div class="why"><b>Effetto:</b> caricamento lento e prima impressione debole.</div></div>
-    </div>
-    <p class="src" style="margin-bottom:0">Si notano anche errori di battitura ("POSSIBILIE", "0Martedì") e l'email su dominio .com mentre il sito è su .it. Su www.cicliambrosini.com, inoltre, è ancora online un vecchio sito del periodo Covid, senza lucchetto di sicurezza. Dati rilevati il 26–27/09/2026.</p>
-    <h3 style="margin-top:28px;font-size:17px">Cosa funziona già, e va valorizzato</h3>
-    <div class="strengths"><span>Storia dal 1967</span><span>369 schede prodotto già online</span><span>Marchi di alta gamma</span><span>Officina specializzata</span><span>Negozio in centro a Varese</span><span>Instagram, Facebook e YouTube attivi</span></div>
-  </section>
-
-  <!-- 2 -->
-  <section class="sec" id="obiettivi">
-    <div class="num">02</div>
-    <h2 class="display">Obiettivi del nuovo sito</h2>
-    <div class="goals">
-      <div class="goal"><b>Vendere</b><h3>Più bici e accessori online</h3><p>Schede chiare, taglie, ritiro in negozio e, se volete, pagamento online e rate.</p></div>
-      <div class="goal"><b>Farsi trovare</b><h3>Più visibilità su Google</h3><p>Soprattutto per chi cerca "negozio bici Varese".</p></div>
-      <div class="goal"><b>Portare in negozio</b><h3>Più visite e prenotazioni</h3><p>Orari, mappa e contatti sempre in vista; prenotazione officina online come modulo opzionale.</p></div>
-      <div class="goal"><b>Semplificare</b><h3>Meno lavoro per voi</h3><p>Prodotti, prezzi e offerte aggiornabili in pochi minuti.</p></div>
-    </div>
-  </section>
-
-  <!-- 3 -->
-  <section class="sec" id="proposta">
-    <div class="num">03</div>
-    <h2 class="display">Cosa cambia</h2>
-    <p>Lo stile riprende la vostra vetrina di Viale Milano: il blu dell'insegna, la pietra della facciata e una scritta del marchio forte e riconoscibile.</p>
-    <table class="compare">
-      <thead><tr><th>Area</th><th>Oggi</th><th>Nuovo sito</th></tr></thead>
-      <tbody>
-        <tr><td>Home</td><td>Lista di prodotti mescolati</td><td>Percorso per tipo di bici, offerte, officina e storia della bottega</td></tr>
-        <tr><td>Menu</td><td>26 voci sullo stesso livello</td><td>4 sezioni chiare: Bici, Abbigliamento, Accessori, Officina, più le offerte sempre in vista</td></tr>
-        <tr><td>Scheda prodotto</td><td>Una foto, testo lungo, solo il nome della taglia</td><td>Galleria con dettagli, taglie con disponibilità, "qual è la mia taglia", scheda tecnica e geometria</td></tr>
-        <tr><td>Pagamento</td><td>Solo pagamento intero</td><td>Pagamento con carta e wallet tramite un sistema come Stripe; rate senza interessi come modulo opzionale</td></tr>
-        <tr><td>Consegna</td><td>Non chiaro</td><td>Ritiro gratuito con montaggio e regolazione, oppure spedizione</td></tr>
-        <tr><td>Officina</td><td>Solo un modulo contatti</td><td>Servizi elencati con contatti diretti; prenotazione online come modulo opzionale</td></tr>
-        <tr><td>Google</td><td>Indirizzi confusi, parole chiave ripetute</td><td>Indirizzi puliti, descrizioni delle immagini, scheda Google del negozio collegata</td></tr>
-        <tr><td>Telefono</td><td>Spazi vuoti, menu lungo</td><td>Progettato prima per il telefono, con le azioni principali sempre a portata di pollice</td></tr>
-      </tbody>
-    </table>
-    <div class="shots">
-      <div class="shot"><b>Bozza della home</b><p>Apertura con foto, punti di forza, categorie di bici, officina, marchi, la bottega, orari, mappa e newsletter.</p><a href="index.html" class="btn btn-blue">Apri la bozza</a></div>
-      <div class="shot"><b>Catalogo completo: 363 prodotti</b><p>Le 369 schede del sito attuale, senza 5 doppioni e 1 scheda vuota, organizzate in Bici, Abbigliamento e Accessori. Filtri per uso, telaio, gruppo, taglia, prezzo e disponibilità, confronto tra bici e questionario “Aiutami a scegliere”. Ogni scheda è incrociata con il sito ufficiale del produttore: sulle 368 schede con dati, 256 prodotti verificati, 68 con verifica parziale (differenze segnalate) e 170 con codice EAN recuperato, di cui 41 già pronti per l'importazione. Carrello e checkout sono simulati, il pagamento diretto con Stripe è collegato in modalità test (nessun addebito reale) e l'officina mostra servizi e contatti diretti. Nel progetto le funzioni di acquisto corrispondono ai moduli della sezione 5 e si attivano solo se le scegliete.</p><a href="catalogo.html" class="btn btn-blue">Apri il catalogo</a></div>
-      <div class="shot"><b>Scheda prodotto: Merida Reacto 7000</b><p>Prezzo e disponibilità dal vostro sito, foto e dati tecnici ufficiali Merida.</p><a href="prodotto.html" class="btn btn-stone">Apri la scheda</a></div>
-    </div>
-  </section>
-
-  <!-- 4 -->
-  <section class="sec" id="piattaforma">
-    <div class="num">04</div>
-    <h2 class="display">Come costruirlo: nessuna strada è chiusa</h2>
-    <p>Il design e i contenuti della bozza valgono per qualsiasi soluzione. La scelta del "motore" si fa dopo l'incontro, in base a chi aggiornerà il catalogo, a come lavorate oggi in cassa e a quanto volete vendere online. Il sistema di pagamento più lineare è <strong>Stripe</strong> (carta, Apple Pay e Google Pay), che nella demo è già collegato in modalità test e si può usare con tutte e tre le strade.</p>
-    <div class="opts">
-      <div class="plat">
-        <h3>Piattaforma e-commerce pronta</h3>
-        <div class="for">Esempio: Shopify. Tutto in un unico pannello.</div>
-        <ul>
-          <li class="p">Catalogo, ordini, magazzino e spedizioni già integrati</li>
-          <li class="p">Gestione anche da app sul telefono</li>
-          <li class="p">Collegamento possibile con una cassa di negozio</li>
-          <li class="m">Meno libertà sul design e sulle funzioni su misura</li>
-        </ul>
+<main class="shell">
+  <section class="leaf" id="inizio">
+    <div class="hero-doc">
+      <div class="intro">
+        <div class="label">Cicli Ambrosini · Varese</div>
+        <h1>Dal telefono alla prova in negozio.</h1>
+        <p>«Avete la Reacto nella mia taglia? Posso passare sabato?» Il nuovo sito aiuta chi cerca una bici a scegliere il modello e a mettersi in contatto con voi.</p>
+        <div class="actions"><a class="btn btn-white" href="index.html">Prova la demo</a><a href="#moduli">Scegli le funzioni</a></div>
+        <div class="signature"><b>Edoardo Cicolin</b><span>Proposta · Dicembre 2026</span></div>
       </div>
-      <div class="plat">
-        <h3>Sito su misura + Stripe</h3>
-        <div class="for">Design e pagamenti separati, come nella demo attuale.</div>
-        <ul>
-          <li class="p">Massima libertà di design e di percorso d'acquisto</li>
-          <li class="p">Pagamenti Stripe con un pannello ordini già pronto</li>
-          <li class="m">Catalogo e magazzino meno automatici: va definito chi li aggiorna</li>
-          <li class="m">Funzioni come carrelli abbandonati o integrazioni vanno costruite</li>
-        </ul>
-      </div>
-      <div class="plat">
-        <h3>Sito aperto (CMS)</h3>
-        <div class="for">Esempio: WordPress con WooCommerce.</div>
-        <ul>
-          <li class="p">Molto flessibile e con tante estensioni disponibili</li>
-          <li class="p">Proprietà e controllo completi dei dati</li>
-          <li class="m">Richiede aggiornamenti e controlli di sicurezza periodici</li>
-          <li class="m">Più parti da mantenere (hosting, estensioni, backup)</li>
-        </ul>
-      </div>
+      <img src="vetrina.webp" alt="La vetrina di Cicli Ambrosini in Viale Milano">
     </div>
-    <div class="note">Qualunque sia la scelta, il lavoro sui dati (prodotti già ripuliti, 405 vecchi indirizzi mappati) e il dominio restano vostri e riutilizzabili. Quanto è facile cambiare piattaforma in futuro dipende dalla soluzione scelta, e lo verifichiamo insieme prima di decidere. Disponibilità e condizioni dei metodi di pagamento (rate, wallet, altri circuiti) vanno verificate con il fornitore scelto al momento della configurazione.</div>
+    <div class="outcomes">
+      <article><span class="label">01 · Vendite</span><h3>Una bici da provare</h3><p>Il cliente filtra per uso e prezzo, guarda le misure e può chiamarvi con un modello preciso in mente. Se volete, può anche acquistare da casa.</p></article>
+      <article><span class="label">02 · Magazzino</span><h3>L’ultima taglia</h3><p>Quando vendete l’ultima S al banco, chi aggiorna il sito? Se il gestionale lo permette, possiamo automatizzare il passaggio.</p></article>
+      <article><span class="label">03 · Officina</span><h3>L’officina a portata di mano</h3><p>Chi ha bisogno di una revisione trova i servizi e il numero da chiamare. Con il calendario può scegliere quando consegnarvi la bici.</p></article>
+    </div>
+    <div class="callout"><strong>Proviamo insieme dal telefono.</strong> Aprite la categoria Strada, scegliete la Merida Reacto 7000 e cercate la vostra taglia. Poi provate a contattare l’officina.</div>
+    <nav class="tour screen" aria-label="Percorso nella demo">
+      <a href="catalogo.html#/c/Strada">Bici da strada ↗</a><a href="prodotto.html">Reacto 7000 ↗</a><a href="catalogo.html#/officina">Officina ↗</a>
+    </nav>
+    <p class="source" id="demo-scope">Demo non ufficiale con 363 prodotti. Carrello e pagamenti di prova. Prezzi, disponibilità e foto da confermare.</p>
   </section>
-
-  <!-- 5 -->
-  <section class="sec" id="moduli">
-    <div class="num">05</div>
-    <h2 class="display">Moduli: scegliete cosa vi serve</h2>
-    <p>Il nucleo è sempre incluso; ogni modulo si può attivare o escludere. Per ognuno trovate cosa ci guadagna il negozio e cosa serve da parte vostra. Non stimo ricavi: li possiamo quantificare insieme sui vostri dati reali (ordini, visite, richieste), una volta che il sito è online.</p>
-    <div class="mods" id="mods">
-      <label class="mod core on"><input type="checkbox" checked disabled><div><h3>Nucleo: vetrina e catalogo<small>Sempre incluso</small></h3></div>
-        <p>Nuovo sito pensato per il telefono, home, catalogo dei 363 prodotti ripuliti, schede prodotto, orari, mappa e contatti, elenco dei servizi dell'officina, indirizzi puliti e reindirizzamenti dei vecchi.</p>
-        <div class="gain"><b>Cosa guadagnate:</b> un sito che racconta la bottega e si usa bene da telefono; i clienti trovano prodotti, orari e officina senza telefonare; non perdete le posizioni su Google costruite finora.</div></label>
-      <label class="mod on" data-g="Vendere anche a negozio chiuso e fuori Varese, con pagamento già incassato"><input type="checkbox" checked><div><h3>Vendita online e pagamenti</h3></div>
-        <p>Carrello e checkout con carta, Apple Pay e Google Pay (Stripe o equivalente), ritiro gratuito in negozio con montaggio e regolazione, oppure spedizione.</p>
-        <div class="gain"><b>Cosa guadagnate:</b> vendere anche a negozio chiuso e fuori Varese; il cliente paga prima, quindi ritira con più certezza; meno telefonate per sapere se un articolo c'è.</div>
-        <div class="need"><b>Serve da voi:</b> account del sistema di pagamento, dati fiscali, condizioni di vendita e di reso, scelta tra ritiro e spedizione.</div></label>
-      <label class="mod on" data-g="Rendere accessibili le bici di fascia alta con il pagamento a rate"><input type="checkbox" checked><div><h3>Pagamento a rate</h3></div>
-        <p>Pagamento in più rate senza interessi per il cliente, dove il servizio scelto lo consente.</p>
-        <div class="gain"><b>Cosa guadagnate:</b> la spesa importante di una bici diventa più abbordabile e si riduce l'esitazione davanti al prezzo.</div>
-        <div class="need"><b>Serve da voi:</b> scegliere il servizio e verificarne soglie e condizioni; richiede il modulo di vendita online.</div></label>
-      <label class="mod on" data-g="Ricevere richieste di officina già ordinate, per servizio e data"><input type="checkbox" checked><div><h3>Prenotazione officina online</h3></div>
-        <p>Modulo di richiesta con tipo di intervento e giorno preferito, che arriva a voi già ordinato. Nella demo l'officina mostra solo servizi e contatti.</p>
-        <div class="gain"><b>Cosa guadagnate:</b> meno telefonate in orario di lavoro, richieste complete fin dal primo contatto e più facilità a distribuire gli appuntamenti.</div>
-        <div class="need"><b>Serve da voi:</b> elenco dei servizi con i prezzi e capacità giornaliera dell'officina.</div></label>
-      <label class="mod on" data-g="Farsi trovare da chi cerca «negozio bici Varese» e nei prodotti"><input type="checkbox" checked><div><h3>Visibilità su Google</h3></div>
-        <p>Descrizione delle immagini, dati dei prodotti con codici EAN dove disponibili, scheda Google del negozio collegata al sito.</p>
-        <div class="gain"><b>Cosa guadagnate:</b> farvi trovare da chi cerca un negozio di bici a Varese e, con i codici, aprire la strada a Google Immagini e Google Shopping.</div>
-        <div class="need"><b>Serve da voi:</b> accesso a Google Search Console e alla scheda Google del negozio.</div></label>
-      <label class="mod on" data-g="Riportare chi aveva scelto e comunicare offerte e uscite di gruppo"><input type="checkbox" checked><div><h3>Newsletter e carrelli abbandonati</h3></div>
-        <p>Iscrizione alla newsletter mensile e messaggi a chi lascia il carrello a metà.</p>
-        <div class="gain"><b>Cosa guadagnate:</b> un canale diretto con i clienti per offerte, novità e uscite di gruppo, e la possibilità di recuperare chi aveva già scelto.</div>
-        <div class="need"><b>Serve da voi:</b> consenso privacy gestito correttamente; richiede il modulo di vendita online per i carrelli.</div></label>
-      <label class="mod on" data-g="Evitare doppie vendite: negozio e sito sullo stesso magazzino"><input type="checkbox" checked><div><h3>Collegamento con cassa e magazzino</h3></div>
-        <p>Sito e negozio che condividono lo stesso magazzino, in base al gestionale e alla cassa che usate.</p>
-        <div class="gain"><b>Cosa guadagnate:</b> una bici venduta in negozio sparisce dal sito (e viceversa), con meno rischio di doppie vendite e meno aggiornamenti a mano.</div>
-        <div class="need"><b>Serve da voi:</b> come funzionano oggi cassa e gestionale; gli aspetti fiscali vanno definiti con il vostro commercialista.</div></label>
-      <label class="mod on" data-g="Rendere il sito memorabile con animazioni a scorrimento"><input type="checkbox" checked><div><h3>Animazioni a scorrimento</h3></div>
-        <p>Movimenti legati allo scorrimento della pagina: schede che compaiono in sequenza, foto in parallasse, numeri che si contano e scorrimento fluido. Nella bozza della home ne trovate alcuni esempi, da computer; si possono spingere oltre, ad esempio con una bici che prende forma nella prima schermata.</p>
-        <div class="gain"><b>Cosa guadagnate:</b> un sito più memorabile e riconoscibile rispetto ai concorrenti, che racconta la bottega già dal primo sguardo.</div>
-        <div class="need"><b>Da tenere presente:</b> si attivano solo da computer, restano disattivate da telefono e per chi ha ridotto i movimenti nelle impostazioni, per tenere il sito leggero.</div></label>
-      <label class="mod on" data-g="Distinguersi con foto proprie di negozio, officina e prodotti"><input type="checkbox" checked><div><h3>Servizio fotografico</h3></div>
-        <p>Foto di negozio, officina e prodotti scelti.</p>
-        <div class="gain"><b>Cosa guadagnate:</b> immagini vostre, riconoscibili, al posto di quelle dei cataloghi dei produttori.</div></label>
-      <label class="mod on" data-g="Liberare tempo: offerte e piccole modifiche gestite per voi"><input type="checkbox" checked><div><h3>Gestione e assistenza continuativa</h3></div>
-        <p>Aggiornamenti, caricamento di offerte e novità, piccole modifiche, assistenza dopo la messa online.</p>
-        <div class="gain"><b>Cosa guadagnate:</b> tempo da dedicare al negozio e al banco, con il sito sempre aggiornato.</div></label>
+  <!-- Confronto privato -->
+  <section class="leaf" id="catalogo">
+    <span class="label">Dal catalogo di settembre alla verifica in negozio</span>
+    <h2>Un catalogo da cui partire.</h2>
+    <p class="lead">Da 369 schede pubbliche ho ricavato un catalogo di 363 prodotti, escludendo cinque doppioni e una pagina vuota. Prima del lancio confronteremo i dati con il vostro inventario aggiornato.</p>
+    <div class="numbers">
+      <div><strong>369</strong>schede esaminate</div>
+      <div><strong>256</strong>schede con riscontro dal produttore</div>
+      <div><strong>170</strong>schede con almeno un codice EAN</div>
+      <div><strong>404</strong>reindirizzamenti da verificare</div>
     </div>
-    <div class="sumbox" id="sumbox" aria-live="polite">
-      <h3>La configurazione scelta</h3>
-      <div class="cnt" id="cnt"></div>
-      <ul id="sumlist"></ul>
-    </div>
+    <p class="source">I conteggi dei riscontri e dei codici EAN si riferiscono alle 368 schede con dati. Oltre alle 256 verificate, 68 hanno un riscontro parziale e 44 restano da verificare.</p>
+    <h3 class="sectiontitle">Tre verifiche da fare al banco</h3>
+    <div class="case"><b>Merida Reacto 7000</b><p>A settembre comparivano sia «in arrivo» sia «disponibile». Quali taglie si possono provare oggi e quali si ordinano?</p></div>
+    <div class="case"><b>Whistle Vaero 2</b><p>Ruote C35 nella scheda e C40 nel catalogo del produttore. Verifichiamo l’anno e l’allestimento della bici in negozio.</p></div>
+    <div class="case"><b>Orari del negozio</b><p>Il 29 dicembre la home indicava l’apertura del lunedì alle 14:30, la pagina Contatti già alle 8:00. Quale orario mostriamo in tutto il sito?</p></div>
+    <details><summary>Altri rilievi di settembre</summary>
+      <p>Sette voci del menu portavano a pagine vuote o inattese. Su 335 immagini, 329 erano prive di testo alternativo. Ricontrolleremo entrambi gli aspetti sulla versione aggiornata.</p>
+      <p><b>KMC DLC12 Waxed.</b> Prima di indicare la compatibilità con SRAM controlliamo il codice esatto sulla confezione.</p>
+      <p><b>Crono CD1.</b> La descrizione citava un altro rivenditore. Possiamo sostituire quel passaggio con le vostre indicazioni sulla calzata.</p>
+    </details>
+    <h3 class="sectiontitle">Un percorso indicativo di otto settimane</h3>
+    <div class="road"><b>Settimana 1</b><p>Confermiamo priorità, accessi e dati. Scegliamo chi aggiornerà il catalogo.</p></div>
+    <div class="road"><b>Settimane 2–6</b><p>Proviamo le pagine da telefono con due giri di modifiche. Trasferisco il catalogo e preparo le funzioni concordate.</p></div>
+    <div class="road"><b>Settimane 6–8</b><p>Proviamo gli aggiornamenti insieme al personale. Dopo il vostro via libera collego il dominio e controllo vecchi indirizzi e posta.</p></div>
+    <p class="source">I tempi partono dall’approvazione del preventivo e dalla consegna dei materiali. Possono variare in base a integrazioni, foto e verifiche con i fornitori.</p>
   </section>
-
-  <!-- 6 -->
-  <section class="sec" id="tempi">
-    <div class="num">06</div>
-    <h2 class="display">Tempi (indicativi: cambiano con i moduli scelti)</h2>
-    <div class="timeline">
-      <div class="ph"><div class="wk">Settimana 1</div><div><b>Incontro e raccolta materiali</b><p>Obiettivi, accessi, foto, testi e attivazione degli account della piattaforma scelta e dei pagamenti.</p><div class="bar"><i style="left:0;width:12.5%"></i></div></div></div>
-      <div class="ph"><div class="wk">Settimane 2–3</div><div><b>Grafica definitiva</b><p>Home, categorie, scheda prodotto e officina, da telefono e computer. Due giri di modifiche.</p><div class="bar"><i style="left:12.5%;width:25%"></i></div></div></div>
-      <div class="ph"><div class="wk">Settimane 3–6</div><div><b>Realizzazione e trasferimento</b><p>Costruzione del sito, trasferimento dei prodotti, pagamenti e spedizioni.</p><div class="bar"><i style="left:25%;width:50%"></i></div></div></div>
-      <div class="ph"><div class="wk">Settimana 7</div><div><b>Prove e formazione</b><p>Ordini di prova, controlli su Google e formazione del personale.</p><div class="bar"><i style="left:75%;width:12.5%"></i></div></div></div>
-      <div class="ph"><div class="wk">Settimana 8</div><div><b>Messa online</b><p>Collegamento del dominio (il dominio resta vostro, cambiano solo due impostazioni), reindirizzamenti attivi e controllo nei giorni successivi.</p><div class="bar"><i style="left:87.5%;width:12.5%"></i></div></div></div>
+  <section class="leaf" id="moduli">
+    <span class="label">Scelte per il preventivo</span>
+    <h2>Che cosa vi serve al lancio?</h2>
+    <p class="lead screen">La vetrina è inclusa. Selezionate solo le funzioni che vi interessano. Le scelte restano nella pagina fino a quando la chiudete o la ricaricate.</p>
+    <p class="lead paper" id="printLabel">Il progetto di base comprende la vetrina. Tutte le altre funzioni elencate sono facoltative.</p>
+    <div class="options" id="options">
+      <section class="area"><h3>Presenza online</h3><div>
+        <div class="core"><strong>Vetrina e catalogo · Inclusi</strong><p>Home, categorie, schede, officina, orari e mappa. Trasferimento dei dati confermati, formazione e SEO di base con titoli, testi alternativi per le foto e reindirizzamenti.</p></div>
+        <label class="option"><input type="checkbox"><span><b>Foto in negozio</b><small>Vetrina, officina e alcune bici in un servizio fotografico a Varese.</small></span></label>
+        <label class="option"><input type="checkbox"><span><b>Visibilità locale su Google</b><small>Collegamento alla scheda del negozio e analisi delle ricerche che portano visite.</small></span></label>
+      </div></section>
+      <section class="area"><h3>Vendita online</h3><div>
+        <label class="option"><input type="checkbox" id="sales"><span><b>Ordini e pagamenti</b><small>Acquisto con carta, ritiro in sede o spedizione per i prodotti che scegliete.</small></span></label>
+        <label class="option"><input type="checkbox" id="rates" disabled><span><b>Pagamento a rate</b><small>Richiede ordini e pagamenti. Soglie e condizioni dipendono dal fornitore.</small></span></label>
+        <label class="option"><input type="checkbox"><span><b>Cassa e magazzino</b><small>Aggiornamento delle giacenze per taglia, se il gestionale è compatibile.</small></span></label>
+      </div></section>
+      <section class="area"><h3>Servizi e crescita</h3><div>
+        <label class="option"><input type="checkbox"><span><b>Prenotazione in officina</b><small>Il cliente indica il problema e prenota la consegna. Voi confermate i tempi dopo il controllo.</small></span></label>
+        <label class="option"><input type="checkbox"><span><b>Newsletter</b><small>Novità e uscite per gli iscritti.<span id="reminder" hidden> Con gli ordini online si possono aggiungere promemoria per gli acquisti interrotti.</span></small></span></label>
+        <label class="option"><input type="checkbox"><span><b>Assistenza continuativa</b><small>Caricamento delle offerte, nuovi arrivi e piccole modifiche dopo il lancio.</small></span></label>
+      </div></section>
     </div>
+    <div id="selection" class="screen">
+      <div aria-live="polite"><h3 id="count"></h3><p id="chosen"></p></div>
+      <div class="actions"><button class="btn btn-blue" id="printSelection">Salva selezione in PDF</button><button class="btn btn-ghost" id="base">Solo la vetrina</button></div>
+    </div>
+    <details><summary>Quale piattaforma useremo?</summary>
+      <p>La scelta dipende da come registrate gli acquisti al banco, da chi tiene il catalogo aggiornato e dal costo di gestione.</p>
+      <p><b>Shopify.</b> Catalogo e ordini nello stesso pannello. Verifichiamo il collegamento al gestionale e il costo delle app.</p>
+      <p><b>Sito su misura con Stripe.</b> Utile per procedure di vendita particolari. Vanno stimati sviluppo e manutenzione della gestione ordini.</p>
+      <p><b>WordPress con WooCommerce.</b> Pagine e prodotti si gestiscono insieme. Concordiamo chi segue aggiornamenti e copie di sicurezza.</p>
+      <p>Account e domini restano intestati al negozio.</p>
+    </details>
+    <p class="paper platform-print">Valutiamo Shopify, un sito su misura con Stripe oppure WooCommerce in base a cassa, costi e gestione quotidiana. Account e domini restano intestati al negozio.</p>
+    <div class="notes" hidden><b>Appunti per il preventivo</b><div></div><div></div><div></div></div>
+    <footer class="end">
+      <div><span class="label">30 minuti in negozio</span><h3>Proviamo con una bici che avete qui?</h3>
+        <p>Guardiamo insieme come gestite una vendita e scegliamo le priorità. Vi preparo poi un preventivo che distingue realizzazione, costi ricorrenti e commissioni.</p></div>
+      <div class="author"><strong>Edoardo Cicolin</strong><!-- Contatti per la copia privata --></div>
+    </footer>
   </section>
-
-  <!-- 7 -->
-  <section class="sec" id="servono">
-    <div class="num">07</div>
-    <h2 class="display">Cosa serve e cosa decidere</h2>
-    <div class="twocol">
-      <div class="list">
-        <h3>Cosa mi serve da voi</h3>
-        <ol>
-          <li><b>Il dominio cicliambrosini.it scade il 23 ottobre 2026</b>: controllate che il rinnovo automatico sia attivo</li>
-          <li>Accesso al sito Wix, per esportare prodotti e indirizzi</li>
-          <li>Accesso ai pannelli dei domini: Host.it per il .it, Register.it per il .com e la posta</li>
-          <li>Come funzionano oggi cassa e magazzino (gestionale, registratore telematico)</li>
-          <li>Accesso a Google Search Console e alla scheda Google del negozio</li>
-          <li>Foto del negozio e dell'officina, se le avete</li>
-          <li>Due righe sulla storia della bottega</li>
-          <li>Elenco dei servizi dell'officina, con i prezzi</li>
-          <li>Dati fiscali, condizioni di vendita e di reso</li>
-        </ol>
-      </div>
-      <div class="list">
-        <h3>Da decidere insieme</h3>
-        <ul>
-          <li>Il "motore" del sito: piattaforma pronta, sito su misura con Stripe o CMS aperto</li>
-          <li>Quali moduli attivare, subito o in un secondo momento</li>
-          <li>Pagamento a rate: sì o no, e con quale servizio</li>
-          <li>Spedizione delle bici o solo ritiro in negozio</li>
-          <li>Servizi inclusi con l'acquisto: montaggio, primo controllo, permuta</li>
-          <li>Garanzia sull'usato e prenotazione dell'officina online</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <div class="next">
-    <div>
-      <div class="eyebrow">Prossimo passo</div>
-      <h2 class="display">Ci vediamo in negozio?</h2>
-      <p>Mezz'ora per guardare insieme la bozza, capire come lavorate e scegliere insieme i moduli giusti.</p>
-    </div>
-    <div class="card-contact">
-      <span>Contatti</span>
-      <div class="fill" style="justify-self:start">[Nome Cognome]</div>
-      <div class="fill" style="justify-self:start">[telefono]</div>
-      <div class="fill" style="justify-self:start">[email]</div>
-    </div>
-  </div>
 </main>
-
-<div class="concept">Bozza concept · proposta di redesign</div>
 <script>
-/* Moduli: nessun dato viene salvato né inviato; serve solo a comporre la configurazione da mostrare o stampare */
-(()=>{const mods=[...document.querySelectorAll('#mods .mod')],cnt=document.getElementById('cnt'),list=document.getElementById('sumlist');
-function upd(){const on=mods.filter(m=>m.querySelector('input').checked);mods.forEach(m=>m.classList.toggle('on',m.querySelector('input').checked));
- cnt.textContent=on.length+' moduli su '+mods.length;
- list.innerHTML=['Un sito chiaro e usabile da telefono, con il catalogo ripulito e i vecchi indirizzi salvati'].concat(on.filter(m=>m.dataset.g).map(m=>m.dataset.g)).map(t=>'<li>'+t+'</li>').join('')}
-mods.forEach(m=>m.querySelector('input').addEventListener('change',upd));upd()})();
+(() => {
+  document.querySelectorAll('.zoom').forEach(button => {
+    button.addEventListener('click', () => window.open(button.querySelector('img').src, '_blank', 'noopener'));
+  });
+  const get = id => document.getElementById(id);
+  const items = [...document.querySelectorAll('#options input')];
+  const intro = get('printLabel').textContent;
+  function refresh() {
+    get('rates').disabled = !get('sales').checked;
+    if (get('rates').disabled) get('rates').checked = false;
+    get('reminder').hidden = !get('sales').checked;
+    const selected = items.filter(input => input.checked);
+    const n = selected.length;
+    get('count').textContent = n ? 'Vetrina e ' + n + (n === 1 ? ' opzione' : ' opzioni') : 'Solo la vetrina';
+    get('chosen').textContent = n ? selected.map(input => input.nextElementSibling.querySelector('b').textContent).join(' · ') : 'Potete aggiungere le altre funzioni anche dopo il lancio.';
+    document.body.classList.toggle('few', n <= 3);
+    get('base').disabled = !n;
+  }
+  function printMode(filtered) {
+    document.body.classList.toggle('filtered', filtered);
+    get('printLabel').textContent = filtered ? get('count').textContent + '. Selezione da valutare insieme per il preventivo.' : intro;
+    get('reminder').hidden = filtered && !get('sales').checked;
+  }
+  function exportDoc(filtered) {
+    printMode(filtered);
+    window.print();
+  }
+  window.addEventListener('afterprint', () => { printMode(false); refresh(); });
+  get('printAll').onclick = () => exportDoc(false);
+  get('printSelection').onclick = () => exportDoc(true);
+  get('base').onclick = () => {items.forEach(input => input.checked = false);refresh();};
+  get('options').addEventListener('change', refresh);
+  window.addEventListener('pageshow', refresh);
+  refresh();
+})();
 </script>
 </body>
 </html>

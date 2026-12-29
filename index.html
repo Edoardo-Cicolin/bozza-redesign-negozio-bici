@@ -8,11 +8,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demo non ufficiale · Cicli Ambrosini — Bozza nuova home</title>
 <meta name="description" content="Bozza concept per il redesign del sito Cicli Ambrosini, negozio di bici a Varese dal 1967.">
-<script src="menu.js?v=1" defer></script>
+<script src="menu.js?v=2" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&family=Righteous&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=n16">
+<link rel="stylesheet" href="style.css?v=n17">
 <style>.demo-banner{position:relative;z-index:1;background:#0E1320;color:#fff;font:600 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:9px 16px}.demo-banner a{color:#D8CCB2;text-decoration:underline;margin-left:6px}@media print{.demo-banner{display:none}}</style>
 </head>
 <body>
@@ -112,7 +112,7 @@
     <div class="visit-grid">
       <div class="box">
         <h3>Orari</h3>
-        <div class="status" id="status">Aperto ora</div>
+        <div class="status" id="status">Orari da confermare</div>
         <div class="hours" id="hours"></div>
       </div>
       <div class="box contact">
@@ -145,13 +145,13 @@
       </div>
       <div><h4>Bici</h4><a href="catalogo.html#/c/Strada">Bici da corsa</a><a href="catalogo.html#/c/Gravel">Gravel</a><a href="catalogo.html#/c/Mountain%20bike">Mountain bike</a><a href="catalogo.html#/g/E-bike">E-bike</a><a href="catalogo.html#/c/Citt%C3%A0%20e%20trekking">Città e trekking</a><a href="catalogo.html#/aiutami">Aiutami a scegliere</a></div>
       <div><h4>Negozio</h4><a href="catalogo.html#/g/Abbigliamento">Abbigliamento</a><a href="catalogo.html#/c/Caschi%20e%20protezioni">Caschi e protezioni</a><a href="catalogo.html#/g/Accessori">Accessori e componenti</a><a href="catalogo.html#/offerte">Offerte</a><a href="catalogo.html">Catalogo completo</a></div>
-      <div><h4>Aiuto</h4><a href="catalogo.html#/info/spedizioni">Spedizioni e resi</a><a href="catalogo.html#/info/pagamenti">Pagamento a rate</a><a href="catalogo.html#/officina">Servizi officina</a><a href="catalogo.html#/info/contatti">Contatti e orari</a></div>
+      <div><h4>Aiuto</h4><a href="catalogo.html#/info/spedizioni">Spedizioni e resi</a><a href="catalogo.html#/info/pagamenti">Pagamento a rate</a><a href="catalogo.html#/officina">Servizi officina</a><a href="catalogo.html#/recesso">Recedi dal contratto</a><a href="catalogo.html#/info/contatti">Contatti e orari</a></div>
     </div>
     <div class="legal"><span>© Cicli Ambrosini Pier Luigi S.n.c. di Ambrosini Massimiliano e C. · P. IVA 03897160127</span><span><a href="catalogo.html#/info/privacy">Privacy</a> · <a href="catalogo.html#/info/cookie">Cookie</a> · <a href="catalogo.html#/info/termini">Termini di vendita</a> · <a href="proposta.html">Proposta</a></span></div>
   </div>
 </footer>
 
-<div class="toast" id="toast"><i>✓</i><span></span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><i>✓</i><span></span></div>
 
 <script>
 const WIX='https://static.wixstatic.com/media/6420e3_';
@@ -212,13 +212,11 @@ document.getElementById('marquee').innerHTML=[...brands,...brands].map((b,i)=>`<
   (function loop(now){if(now){tick(Math.min(.05,(now-last)/1000));last=now}requestAnimationFrame(loop)})();
 })();
 
-/* Orari con stato aperto/chiuso */
+/* Orari provvisori della home del negozio */
 const H=[['Domenica',[]],['Lunedì',[['14:30','18:30']]],['Martedì',[['8:30','12:15'],['14:30','18:30']]],['Mercoledì',[['8:30','12:15'],['14:30','18:30']]],['Giovedì',[['8:30','12:15'],['14:30','18:30']]],['Venerdì',[['8:30','12:15'],['14:30','18:30']]],['Sabato',[['8:30','12:15'],['14:30','18:00']]]];
-const now=new Date(),d=now.getDay(),mins=now.getHours()*60+now.getMinutes(),toM=s=>{const[h,m]=s.split(':');return +h*60+ +m};
+const d=new Date().getDay();
 const order=[1,2,3,4,5,6,0];
 document.getElementById('hours').innerHTML=order.map(i=>`<div class="${i===d?'today':''}"><span>${H[i][0]}</span><span>${H[i][1].length?H[i][1].map(r=>r.join('–')).join(' · '):'Chiuso'}</span></div>`).join('');
-const open=H[d][1].some(([a,b])=>mins>=toM(a)&&mins<toM(b));const st=document.getElementById('status');
-if(!open){st.textContent='Chiuso ora';st.classList.add('closed')}
 
 /* Header e menu */
 const hdr=document.getElementById('hdr');addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10),{passive:true});
