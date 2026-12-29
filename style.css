@@ -1,4 +1,5 @@
   :root{
+    color-scheme:light only; /* niente scurimento automatico (Safari 27.3 e Chrome Android): non c'è un tema scuro */
     /* Palette presa dalla vetrina di Viale Milano */
     --blue:#1C3FBF;        /* blu insegna e infissi */
     --blue-deep:#0E2275;   /* blu scuro per testi su chiaro */
@@ -287,7 +288,13 @@
   .reveal.shown{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
+/* Tutto il riquadro apre la scheda; "Confronta" e "Aggiungi" restano sopra */
 .card{position:relative}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.card h3 a:focus-visible{outline:none}
+.card:has(h3 a:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+.card .cmpchk,.card .add{position:relative;z-index:2}
+.card.out .brand,.card.out .specline,.card.out .price{pointer-events:none}
 
 
 /* Hero a scorrimento (home): la bici prende forma e parte.

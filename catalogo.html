@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="googlebot" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
 <title>Demo non ufficiale · Catalogo — Cicli Ambrosini (bozza)</title>
 <meta name="description" content="Bozza concept del catalogo completo di Cicli Ambrosini, con schede prodotto verificate sui siti dei produttori.">
 <!-- anteprima -->
@@ -28,6 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&family=Righteous&display=swap" rel="stylesheet">
 <style>
   :root{
+    color-scheme:light only; /* niente scurimento automatico (Safari 27.3 e Chrome Android): non c'è un tema scuro */
     /* Palette presa dalla vetrina di Viale Milano */
     --blue:#1C3FBF;        /* blu insegna e infissi */
     --blue-deep:#0E2275;   /* blu scuro per testi su chiaro */
@@ -316,7 +318,13 @@
   .reveal.shown{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
+/* Tutto il riquadro apre la scheda; "Confronta" e "Aggiungi" restano sopra */
 .card{position:relative}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.card h3 a:focus-visible{outline:none}
+.card:has(h3 a:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+.card .cmpchk,.card .add{position:relative;z-index:2}
+.card.out .brand,.card.out .specline,.card.out .price{pointer-events:none}
 
 
 /* Hero a scorrimento (home): la bici prende forma e parte.
@@ -720,7 +728,6 @@ nav.main a.nav-off:hover{background:#FFF1EA}
 .info-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
 .info-nav a{font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line)}
 .info-nav a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.card .row .add.opt{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .toast a{color:var(--stone);font-weight:700;text-decoration:underline;margin-left:6px}
 .toast{pointer-events:auto}
 .ask-link{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
@@ -979,7 +986,7 @@ const needsChoice=p=>isRes(p)||isBike(p)||p.opt.some(o=>o.v&&o.v.length>1);
 function card(p){const r=ribbons(p);return `<article class="card${isOut(p)?' out':''}"><a href="#/p/${p.s}" class="ph">${p.img[0]?`<img src="${wix(p.img[0],500,500)}" alt="${esc(fullName(p))}" loading="lazy">`:''}<div class="rib">${r.slice(0,2).map(x=>`<span class="${x.startsWith('-')?'':'alt'}">${esc(x)}</span>`).join('')}</div></a>
 <div class="body"><div class="brand">${esc(p.b||p.cat)}</div><h3><a href="#/p/${p.s}">${esc(niceName(p))}</a></h3>${p.sl?`<div class="specline">${esc(p.sl)}</div>`:''}${isRes(p)?`<div class="price"><b style="font-size:16px">Prezzo riservato</b></div><div class="rate">Listino ${eur(p.p)}</div>`:`<div class="price"><b>${eur(p.p)}</b>${p.o?`<s>${eur(p.o)}</s>`:''}</div><div class="rate">${rateOk(p.p)&&!isOut(p)?`oppure in 3 rate`:''}</div>`}
 ${isBike(p)?`<label class="cmpchk"><input type="checkbox" data-cmp="${p.s}" ${CMP.includes(p.s)?'checked':''}> Confronta</label>`:''}
-<div class="row"><span>${isOut(p)?'Esaurito':esc(p.f.disp==='Disponibile'?(isBike(p)?'Ritiro in negozio':'Spedizione 24/48h'):p.f.disp)}</span>${isOut(p)?`<a class="add opt" href="#/p/${p.s}">Avvisami</a>`:needsChoice(p)?`<a class="add opt" href="#/p/${p.s}">${isRes(p)?'Richiedi':'Scegli'}</a>`:`<button class="add" data-add="${p.s}">Aggiungi</button>`}</div></div></article>`}
+${isOut(p)||needsChoice(p)?'':`<div class="row"><span>${esc(p.f.disp==='Disponibile'?'Spedizione 24/48h':p.f.disp)}</span><button class="add" data-add="${p.s}">Aggiungi</button></div>`}</div></article>`}
 function cmpBar(){let b=document.getElementById('cmpbar');if(!b){b=document.createElement('div');b.id='cmpbar';b.className='cmpbar';document.body.appendChild(b)}
   CMP=CMP.filter(s=>BY[s]);LS.set('ca_cmp',CMP);
   const listy=/^#?\/?(g\/|c\/|cerca|offerte|aiutami|\?|$)/.test(location.hash.replace(/^#\/?/,''))||!location.hash||location.hash==='#/';
